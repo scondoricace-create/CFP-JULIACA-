@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CFP JULIACA — Interactivo</title>
+  <style>
+    :root{
+      --bg:#f4f7fb; --card:#ffffff; --accent:#0b4fa3; --accent-2:#0078ff;
+      --muted:#6b7280; --glass: rgba(255,255,255,0.7);
+      --radius:14px; --shadow: 0 10px 30px rgba(11,61,145,0.08);
+      --gap:16px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f7fbff, #f4f7fb);color:#0f1724;}
+    header{background:var(--card);backdrop-filter: blur(6px);box-shadow:var(--shadow);padding:18px 16px;display:flex;gap:12px;align-items:center;justify-content:center;border-bottom:1px solid #eef2f7;}
+    header img.logo{height:56px;width:auto;border-radius:8px;display:block}
+    header h1{margin:0;font-size:20px;color:var(--accent)}
+    .container{max-width:1100px;margin:22px auto;padding:0 16px}
+    .hero{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+    .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+    .cta{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 28px rgba(11,61,145,0.06);display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;transition:transform .18s ease, box-shadow .18s}
+    .cta:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,61,145,0.12)}
+    .cta .ico{font-size:36px}
+    .cta .label{font-weight:700;color:var(--accent);}
+    .panel{display:none;margin-top:18px;background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .panel h2{margin:0 0 8px;color:var(--accent)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+    .card{background:linear-gradient(180deg,#ffffff,#f8fbff);padding:14px;border-radius:12px;border:1px solid #eef3fb;box-shadow:0 6px 20px rgba(11,61,145,0.03)}
+    .card h4{margin:0 0 6px;font-size:16px;color:#0b3d91}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .card .meta{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;box-shadow:0 8px 24px rgba(11,61,145,0.08)}
+    .btn.secondary{background:#eef2ff;color:var(--accent);border:1px solid #dfeaff}
+    .subtabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .subtabs button{border:0;padding:8px 12px;border-radius:10px;background:#f3f6ff;color:var(--accent);cursor:pointer;font-weight:600}
+    .subtabs button.active{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(11,61,145,0.12)}
+    .editable{border:1px dashed #e2e8f0;padding:10px;border-radius:8px;background:#fbfdff;min-height:36px}
+    footer{margin:28px 0;text-align:center;color:var(--muted);font-size:13px}
+    @media (max-width:640px){ header{padding:12px} .cta .ico{font-size:30px} }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Replace 'logo.png' with your real logo file in same folder to show it -->
+    <img class="logo" src="logo.png" alt="CFP JULIACA Logo" onerror="this.style.display='none'">
+    <h1>CFP JULIACA</h1>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(11,61,145,0.04)">
+        <h2 style="margin:0;color:var(--accent)">Bienvenido — Información General</h2>
+        <p style="margin:6px 0 0;color:var(--muted)">Selecciona una opción para navegar: sedes, carreras o programas.</p>
+        <div class="cta-grid" style="margin-top:12px">
+          <div class="cta" onclick="mostrar('sedes')"><div class="ico">📍</div><div class="label">Sedes</div><div class="muted">Ubicación y mapa</div></div>
+          <div class="cta" onclick="mostrar('carreras')"><div class="ico">🎓</div><div class="label">Carreras</div><div class="muted">Lista completa (21)</div></div>
+          <div class="cta" onclick="mostrar('programas')"><div class="ico">📘</div><div class="label">Programas</div><div class="muted">DUAL y CPT</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEDES -->
+    <section id="sedes" class="panel" aria-hidden="true">
+      <h2>📍 Sedes</h2>
+      <div class="grid">
+        <div class="card"><h4>CFP Juliaca I</h4><p>Av. Universal N.º 208, Parque Industrial Taparachi, Juliaca.</p><div class="meta"><a class="btn" target="_blank" href="https://maps.google.com/?q=Av.+Universal+208+Juliaca">Abrir en Maps</a></div></div>
+        <div class="card"><h4>UCP Juliaca III</h4><p>Esquina de Jr. Mariano Núñez N.º 426 con Jr. Piérola N.º 114, Juliaca.</p><div class="meta"><a class="btn" target="_blank" href="https://maps.google.com/?q=Jr.+Mariano+Núñez+426+Juliaca">Abrir en Maps</a></div></div>
+        <div class="card"><h4>CFP Juliaca ETI</h4><p>Jr. Mariano Núñez N.º 241, Tercer Piso, Juliaca.</p><div class="meta"><a class="btn" target="_blank" href="https://maps.google.com/?q=Jr.+Mariano+Núñez+241+Juliaca">Abrir en Maps</a></div></div>
+      </div>
+      <div style="margin-top:12px"><a class="btn secondary" href="#" onclick="irInicio()">⬅ Volver al inicio</a></div>
+    </section>
+
+    <!-- CARRERAS -->
+    <section id="carreras" class="panel" aria-hidden="true">
+      <h2>🎓 Carreras (21)</h2>
+      <div id="listaCarreras" class="grid"></div>
+      <div style="margin-top:12px"><a class="btn secondary" href="#" onclick="irInicio()">⬅ Volver al inicio</a></div>
+    </section>
+
+    <!-- PROGRAMAS -->
+    <section id="programas" class="panel" aria-hidden="true">
+      <h2>📘 Programas</h2>
+      <div class="subtabs">
+        <button id="btnDual" class="active" onclick="mostrarSub('dual')">DUAL</button>
+        <button id="btnCpt" onclick="mostrarSub('cpt')">CPT</button>
+      </div>
+
+      <div id="dual">
+        <div class="card"><h4>Modalidad</h4><p>Las clases se desarrollan bajo la modalidad <strong>semipresencial</strong>. Asistes presencial 3 o 4 días y 1 día virtual (solo inglés).</p></div>
+
+        <h3 style="margin-top:12px">💰 Carreras DUAL — costos</h3>
+        <div id="tablaDual" class="grid"></div>
+
+        <h3 style="margin-top:12px">📅 Fecha de inducción (editable)</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div id="fechaDual" class="editable" contenteditable="true" data-key="fechaDual">Escribe la fecha de inducción del programa DUAL...</div>
+          <button class="btn" onclick="guardar('fechaDual')">Guardar</button>
+        </div>
+
+        <h3 style="margin-top:12px">🕒 Horarios DUAL</h3>
+        <div class="grid">
+          <div class="card"><h4>MAÑANA: M(A)</h4><p>De 7:30 a.m. a 10:45 a.m. — Lunes a Sábado. (No aplica cambios)</p></div>
+          <div class="card"><h4>MAÑANA: M(B)</h4><p>De 11:00 a.m. a 2:15 p.m. — Lunes a Sábado. (No aplica cambios)</p></div>
+          <div class="card"><h4>TARDE: T(C)</h4><p>De 2:30 p.m. a 5:45 p.m. — Lunes a Sábado. (No aplica cambios)</p></div>
+        </div>
+      </div>
+
+      <div id="cpt" style="display:none">
+        <div class="card"><h4>Programa CPT — horario</h4><p><strong>Virtual:</strong> Martes y jueves — 7:00 p.m. a 10:15 p.m.<br><strong>Presencial:</strong> Sábados 4:00 p.m. – 8:00 p.m. | Domingos 8:00 a.m. – 1:00 p.m.</p></div>
+
+        <h3 style="margin-top:12px">📋 Carreras CPT</h3>
+        <div id="tablaCpt" class="grid"></div>
+
+        <h3 style="margin-top:12px">📅 Fecha de inducción (editable)</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div id="fechaCpt" class="editable" contenteditable="true" data-key="fechaCpt">Escribe la fecha de inducción del programa CPT...</div>
+          <button class="btn" onclick="guardar('fechaCpt')">Guardar</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px"><a class="btn secondary" href="#" onclick="irInicio()">⬅ Volver al inicio</a></div>
+    </section>
+
+    <footer>© CFP JULIACA</footer>
+  </div>
+
+  <script>
+    // Datos carreras (21)
+    const carreras = [
+      {codigo:"AMBD", name:"Mecatrónica Buses y Camiones", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vQP-M9QF1qCjtKJpOIZB0Mqyzu4l-MpLbdPEGjzVXxd-DnxpdVPZqi6wEt2JcZk-DxjJd9pbbeCOCNe/pub"},
+      {codigo:"AMOD", name:"Mecánico Automotriz (DUAL)", cost:379, link:"https://docs.google.com/document/d/e/2PACX-1vSusoDDZnQ-ZvBd31-3F9uH05DThFNcIbjvsLTgQwMRkyOBATWbrdBGDZiuKiQ5cr5XAFXRJNEtHjSx/pub"},
+      {codigo:"AMTD", name:"Mecatrónica Automotriz", cost:379, link:"https://docs.google.com/document/d/e/2PACX-1vQP-M9QF1qCjtKJpOIZB0Mqyzu4l-MpLbdPEGjzVXxd-DnxpdVPZqi6wEt2JcZk-DxjJd9pbbeCOCNe/pub"},
+      {codigo:"EEAD", name:"Electrónica y Automatización Industrial", cost:380, link:"#"},
+      {codigo:"EIND", name:"Electricidad Industrial", cost:375, link:"https://docs.google.com/document/d/e/2PACX-1vS5nYU_viQALSdfHOKBpr-orWdqgYwpJlwPkmjs1PNBH6hOAp7JSYLaIxWsgz83z-0wYjXs-miaUAMF/pub"},
+      {codigo:"MMAD", name:"Mecánica de Mantenimiento (DUAL)", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vRo6FzYQOTe9EyMSdIAigx4rQVT5t3v7X6xo-a8ZAuOOksAUidaeoGLeWVo1j--MwMyTeIpBnWxVFP0/pub"},
+      {codigo:"MMPT", name:"Mecánica de Producción (TI)", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vTBcdHP549WM0eC-d7jDAmZlBVXX0XmOZwEcD64zuw_hGykXp8poGcTqsDVykpwtEsPxQK9uTga40ZF/pub"},
+      {codigo:"MPTD", name:"Procesos Tecnológicos de Soldadura", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vTdcCxceGjNyS_yOljKNuEe1A77O2Kbj3Ud3XlPYjkWgleuoK_dv4GMjEaK49LkaPb4XbC_H-a-01Fg/pub"},
+      {codigo:"NAED", name:"Administración de Empresas (DUAL)", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vSdG1ASf5cXxmAy1iBOAMH7T5lpwBTn8DINaOpxtNpRmyiXgDCTEwFfNXXQz0_kDBmoAxSIevUNN9OC/pub"},
+      {codigo:"NAID", name:"Administración Industrial (DUAL)", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vQ4fOzgmkXK2aga6F3sLQzQRIeRfJwS9m1G6lMxvFSaSoeFjGVIhNA8SutEnKiAsT-OnkTSdb9Oa6MC/pub"},
+      {codigo:"NALD", name:"Administración Logística", cost:369, link:"https://docs.google.com/document/d/e/2PACX-1vSrlsWNXVtsPgc7UuCVXPP7vLhv0lqQzByxlEKF2x7ClZJjIK9AJOjJIcM9R96yywl8Tj-N0sTaslVk/pub"},
+      {codigo:"NCBD", name:"Contabilidad (DUAL)", cost:365, link:"https://docs.google.com/document/d/e/2PACX-1vSRrwIhHbh10KlKvJzYaOrOibcccC34zSiBPRhF2A9ojPIMZhwlXCTH6wuelTi_2301LFAUFvddUOjy/pub"},
+      {codigo:"NMGD", name:"Marketing y Gestión Comercial", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vSkcoeNyYfy1K76ZgvrHq8vwe9p3BfnIaJlOE06J9iemHUvLSfQ7Xw6f1JjwVV9dRVLMY7w8BmZY4uN/pub"},
+      {codigo:"NNID", name:"Administración de Negocios Internacionales", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vQa7B7A8RRCNdY7cPEGLqvWOivl9kh0i0a_mHjbnBk31ZwkocpLyc2UaxIkyTrjklOp44O_UbSOe_gy/pub"},
+      {codigo:"NSID", name:"Seguridad Industrial y Prevención de Riesgos", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vQ1xkLnUwtQGpV0IcOYxbKr3qy2tWuYXbv65RgbNa4mTo1Cvf-MfUF3kTx6WBM9GkBipI67DWUYhawv/pub"},
+      {codigo:"PGDT", name:"Diseño Gráfico Digital", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vRL-XdyMwP4Y5sOWZ0rGFz7jEZDOPwFOuNMefvSS9YOCgzPMIs0rbx02k80tZzyq06t_z8XJw9kOIIM/pub"},
+      {codigo:"PIAD", name:"Ingeniería de Software con IA (DUAL)", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vTiqdCCv7I3nqtxFW_PpzV98TcMV6X-0UnmhqJcSYHmIwcuPpuixeympAofAdMRsy-c2jIZxOjyBO6v/pub"},
+      {codigo:"PCID", name:"Computación e Informática (DUAL)", cost:374, link:"#"},
+      {codigo:"PRID", name:"Redes y Seguridad Informática", cost:374, link:"#"},
+      {codigo:"VCTD", name:"Confeccionista Textil (DUAL)", cost:374, link:"https://docs.google.com/document/d/e/2PACX-1vQVNExzLG_xv3VTUtRSJkixYqp6o147VnWei6RNr1ussinjysrbYD-sery1AHV7s8VHL2ez8C7ryrY1/pub"},
+      {codigo:"VGMD", name:"Diseño y Gestión de Moda (DUAL)", cost:374, link:"#"},
+    ];
+
+    // render listas
+    const lista = document.getElementById('listaCarreras');
+    const tablaDual = document.getElementById('tablaDual');
+    carreras.forEach(c => {
+      lista.insertAdjacentHTML('beforeend', `
+        <div class="card">
+          <h4>${c.name}</h4>
+          <p class="muted">Código: ${c.codigo}</p>
+          <p><strong>Costo:</strong> S/ ${c.cost}</p>
+          <div class="meta">
+            <a class="btn" ${c.link!="#"?`href="${c.link}" target="_blank"`:"href='#'"}>${c.link!="#"?"Ver más":"Próximamente"}</a>
+          </div>
+        </div>`);
+
+      tablaDual.insertAdjacentHTML('beforeend', `
+        <div class="card">
+          <h4>${c.name}</h4>
+          <p class="muted">Código: ${c.codigo}</p>
+          <p><strong>Costo:</strong> S/ ${c.cost}</p>
+          <div class="meta"><a class="btn" ${c.link!="#"?`href="${c.link}" target="_blank"`:"href='#'"}>${c.link!="#"?"Ver más":"Próximamente"}</a></div>
+        </div>`);
+    });
+
+    // CPT list (use same links where available)
+    const tablaCpt = document.getElementById('tablaCpt');
+    const cptList = [
+      {code:"NAEY", name:"ADMINISTRACIÓN DE EMPRESAS", tarifa:411, link: findLink("Administración de Empresas")},
+      {code:"NSIY", name:"SEGURIDAD IND Y PREV DE RIESGO", tarifa:430, link: findLink("Seguridad")},
+      {code:"PCIY", name:"COMPUTACIÓN E INFORMÁTICA", tarifa:411, link: findLink("Computación e Informática")},
+      {code:"PIAY", name:"INGENIERÍA DE SOFTWARE CON INTELIGENCIA ARTIFICIAL", tarifa:411, link: findLink("Ingeniería de Software")},
+      {code:"VGMY", name:"DISEÑO Y GESTIÓN DE MODA", tarifa:430, link: findLink("Diseño y Gestión de Moda")},
+      {code:"EINY", name:"ELECTRICIDAD INDUSTRIAL", tarifa:431, link: findLink("Electricidad Industrial")},
+      {code:"MMAY", name:"MECÁNICO DE MANTENIMIENTO", tarifa:430, link: findLink("Mecánica de Mantenimiento")},
+      {code:"AMTY", name:"MECATRÓNICA AUTOMOTRIZ", tarifa:436, link: findLink("Mecatrónica Automotriz")}
+    ];
+    cptList.forEach(c => {
+      tablaCpt.insertAdjacentHTML('beforeend', `
+        <div class="card">
+          <h4>${c.name}</h4>
+          <p><strong>Tarifa:</strong> S/ ${c.tarifa}</p>
+          <div class="meta"><a class="btn" ${c.link?`href="${c.link}" target="_blank"`:"href='#'"}>${c.link?"Ver más":"Próximamente"}</a></div>
+        </div>`);
+    });
+
+    // helper: find link by partial name
+    function findLink(term){
+      term = term.toLowerCase();
+      const found = carreras.find(c => c.name.toLowerCase().includes(term) || c.name.toLowerCase().includes(term.replace(/\s/g,'')));
+      return found && found.link && found.link!="#" ? found.link : null;
+    }
+
+    // show/hide
+    function ocultarTodo(){ document.querySelectorAll('.panel').forEach(p=>p.style.display='none'); }
+    function mostrar(id){ ocultarTodo(); document.getElementById(id).style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
+    function irInicio(){ ocultarTodo(); window.scrollTo({top:0,behavior:'smooth'}); }
+    function mostrarSub(id){ document.getElementById('dual').style.display = id==='dual' ? 'block':'none'; document.getElementById('cpt').style.display = id==='cpt' ? 'block':'none';
+      document.getElementById('btnDual').classList.toggle('active', id==='dual'); document.getElementById('btnCpt').classList.toggle('active', id==='cpt');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // localstorage save for editable dates
+    function guardar(id){
+      const el = document.getElementById(id);
+      const key = el.dataset.key || id;
+      localStorage.setItem(key, el.innerHTML);
+      el.style.outline = '2px solid rgba(11,61,145,0.12)';
+      setTimeout(()=>el.style.outline='none',800);
+      alert('Fecha guardada');
+    }
+    ['fechaDual','fechaCpt'].forEach(k=>{ const v=localStorage.getItem(k); if(v) document.getElementById(k).innerHTML=v; });
+
+  </script>
+</body>
+</html>
